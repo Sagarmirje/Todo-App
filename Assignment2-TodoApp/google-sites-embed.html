@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Application | Evaluation1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .app-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary-color), #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .date-container {
+            margin-top: 10px;
+            font-weight: 500;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        #todo-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        #todo-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        #add-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #add-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        #todo-list {
+            list-style: none;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .todo-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+        }
+
+        .todo-item.completed .text {
+            text-decoration: line-through;
+        }
+
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            margin-right: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .todo-item.completed .checkbox {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .checkbox i {
+            color: white;
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        .todo-item.completed .checkbox i {
+            display: block;
+        }
+
+        .text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .todo-item:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .delete-btn:hover {
+            color: var(--danger-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            opacity: 0.2;
+        }
+
+        footer {
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .stats {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .info {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>To-Do List</h1>
+            <p class="subtitle">(Evaluation1) Dynamic Task Manager</p>
+            <div class="date-container" id="current-date"></div>
+        </header>
+
+        <main>
+            <form id="todo-form">
+                <div class="input-group">
+                    <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off">
+                    <button type="submit" id="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </form>
+
+            <div class="filter-section">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <button id="clear-completed" class="clear-btn">Clear Completed</button>
+            </div>
+
+            <ul id="todo-list"></ul>
+            <div id="empty-state" class="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <p>No tasks yet!</p>
+            </div>
+        </main>
+
+        <footer>
+            <div id="items-left" class="stats">0 items left</div>
+            <div class="info">
+                <p><strong>Assignment 2:</strong> JavaScript To-Do App</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let tasks = JSON.parse(localStorage.getItem('gside-todo')) || [];
+            let currentFilter = 'all';
+
+            const form = document.getElementById('todo-form');
+            const input = document.getElementById('todo-input');
+            const list = document.getElementById('todo-list');
+            const stats = document.getElementById('items-left');
+            const empty = document.getElementById('empty-state');
+            const dateEl = document.getElementById('current-date');
+
+            dateEl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+            function render() {
+                const filtered = tasks.filter(t => currentFilter === 'all' ? true : (currentFilter === 'completed' ? t.completed : !t.completed));
+                list.innerHTML = '';
+                empty.style.display = filtered.length ? 'none' : 'block';
+
+                filtered.forEach(t => {
+                    const li = document.createElement('li');
+                    li.className = `todo-item ${t.completed ? 'completed' : ''}`;
+                    li.innerHTML = `
+                        <div class="checkbox"><i class="fas fa-check"></i></div>
+                        <span class="text">${t.text}</span>
+                        <button class="delete-btn"><i class="fas fa-trash-alt"></i></button>
+                    `;
+                    li.onclick = () => { t.completed = !t.completed; save(); };
+                    li.querySelector('.delete-btn').onclick = (e) => { e.stopPropagation(); tasks = tasks.filter(x => x.id !== t.id); save(); };
+                    list.appendChild(li);
+                });
+
+                const count = tasks.filter(t => !t.completed).length;
+                stats.textContent = `${count} item${count !== 1 ? 's' : ''} left`;
+            }
+
+            function save() {
+                localStorage.setItem('gside-todo', JSON.stringify(tasks));
+                render();
+            }
+
+            form.onsubmit = (e) => {
+                e.preventDefault();
+                if (input.value.trim()) {
+                    tasks.unshift({ id: Date.now(), text: input.value.trim(), completed: false });
+                    input.value = '';
+                    save();
+                }
+            };
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    render();
+                };
+            });
+
+            document.getElementById('clear-completed').onclick = () => {
+                tasks = tasks.filter(t => !t.completed);
+                save();
+            };
+
+            render();
+        });
+    </script>
+</body>
+
+</html>

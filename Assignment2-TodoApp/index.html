@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic To-Do List | JavaScript Assignment</title>
+    <meta name="description"
+        content="A premium, dynamic To-Do List application built with HTML, CSS, and Vanilla JavaScript for Assignment 2.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>To-Do List Application</h1>
+            <p class="subtitle">(Evaluation1) - Manage daily tasks dynamically</p>
+            <div class="date-container">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <form id="todo-form">
+                    <div class="input-group">
+                        <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off">
+                        <button type="submit" id="add-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="filter-section">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <button id="clear-completed" class="clear-btn">Clear Completed</button>
+            </section>
+
+            <section class="list-section">
+                <ul id="todo-list">
+                    <!-- Tasks will be injected here by JavaScript -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>No tasks yet. Add one to get started!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="stats">
+                <span id="items-left">0 items left</span>
+            </div>
+            <div class="assignment-info">
+                <p><strong>Assignment 2:</strong> JavaScript - To-Do List Application</p>
+                <p><strong>Developed by:</strong> Student Name</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Reflection Modal (Optional but good for assignment) -->
+    <div id="reflection-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Assignment Reflection</h2>
+            <div class="reflection-body">
+                <h3>Challenges Faced:</h3>
+                <p>Mastering DOM manipulation to dynamically update the UI without page refreshes. Handling edge cases
+                    in local storage persistence to ensure data consistency across sessions.</p>
+                <h3>What I Learned:</h3>
+                <p>Gained deep insights into event delegation, higher-order array methods (filter, map), and the
+                    browser's localStorage API for state persistence.</p>
+            </div>
+        </div>
+    </div>
+
+    <button id="view-reflection" class="reflection-trigger">
+        <i class="fas fa-lightbulb"></i> View Reflection
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

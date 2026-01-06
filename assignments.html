@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Blog Website</title>
+
+  <!-- Bootstrap CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #5a8dee, #6fe7dd);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      animation: fadeInDown 1.2s;
+    }
+
+    /* Blog Card Hover Effect */
+    .blog-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Keyframe animation */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Media Query Example */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 50px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">My Blog</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to My Personal Blog</h1>
+    <p>Sharing thoughts, learning, and experiences</p>
+  </section>
+
+  <!-- Blog Section -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Latest Blogs</h2>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card blog-card p-2">
+          <img src="https://img.freepik.com/free-vector/creative-gradient-code-logo_23-2148820572.jpg?semt=ais_hybrid&w=740&q=80" class="card-img-top img-fluid" height="300px" width="200px" />
+          <div class="card-body">
+            <h5 class="card-title">Learning Web Development</h5>
+            <p class="card-text">
+              My journey of learning HTML, CSS, and Bootstrap and building projects.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card blog-card p-2">
+          <img src="data:image/png;base64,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" class="card-img-top img-fluid" />
+          <div class="card-body">
+            <h5 class="card-title">Why Practice Matters</h5>
+            <p class="card-text">
+              Consistency and practice helped me improve problem solving and coding skills.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card blog-card p-2">
+          <img src="https://startupsmagazine.co.uk/wp-content/uploads/2025/12/AdobeStock_309443011ed.png" class="card-img-top img-fluid" />
+          <div class="card-body">
+            <h5 class="card-title">My Goals</h5>
+            <p class="card-text">
+              My plans to become a full-stack developer and work on real-world projects.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center p-3 bg-dark text-light">
+    © 2026 Personal Blog Website | Designed by Sagar
+  </footer>
+</body>
+</html>
